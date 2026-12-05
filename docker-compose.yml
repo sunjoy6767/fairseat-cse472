@@ -1,0 +1,112 @@
+# FairSeat full local stack: a local copy of the AWS architecture.
+#
+#   browser -> frontend (nginx, public + private networks, :8080)
+#           -> api (private network only, NO published ports, like a private subnet)
+#           -> elasticmq (SQS) -> worker(s) -> dynamodb-local (DynamoDB)
+#
+#   docker compose up --build
+#   docker compose up --build --scale worker=3
+#   docker compose down
+name: fairseat
+
+x-aws-env: &aws-env
+  # Dummy credentials: the local emulators accept anything.
+  AWS_ACCESS_KEY_ID: local
+  AWS_SECRET_ACCESS_KEY: local
+  AWS_REGION: us-east-1
+  DYNAMODB_ENDPOINT: http://dynamodb:8000
+  SQS_ENDPOINT: http://elasticmq:9324
+  DATA_DRIVER: dynamodb
+  QUEUE_DRIVER: sqs
+  AUTH_MODE: local
+  NOTIFY_MODE: console
+  JWT_SECRET: ${JWT_SECRET:-fairseat-docker-dev-secret}
+  FAIRSEAT_PLATFORM: docker
+
+x-backend: &backend
+  build:
+    context: .
+    dockerfile: backend/Dockerfile
+  image: fairseat-backend:local
+  init: true
+  networks: [private]
+
+networks:
+  public: {}
+  private:
+    internal: true # no route to the internet, like a private subnet
+
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    networks: [private]
+
+  elasticmq:
+    image: softwaremill/elasticmq-native:latest
+    volumes:
+      - ./docker/elasticmq.conf:/opt/elasticmq.conf:ro
+    networks: [private]
+
+  # One-shot job: create tables + seed mock data, then exit.
+  seed:
+    <<: *backend
+    command: ["sh", "-c", "node scripts/create-tables.js && node scripts/seed.js"]
+    environment:
+      <<: *aws-env
+    depends_on:
+      - dynamodb
+    restart: "no"
+
+  # App tier: private only, reachable just through nginx.
+  api:
+    <<: *backend
+    command: ["node", "backend/src/server.js"]
+    environment:
+      <<: *aws-env
+      PORT: "3000"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      elasticmq:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 5s
+    restart: unless-stopped
+
+  # Queue workers: drain the waiting room. Scale with --scale worker=3.
+  worker:
+    <<: *backend
+    command: ["node", "backend/src/worker.js"]
+    environment:
+      <<: *aws-env
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+      elasticmq:
+        condition: service_started
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  # Web tier: nginx serves the React build and proxies /api to the api service.
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: fairseat-frontend:local
+    ports:
+      - "8080:80"
+    networks: [public, private]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/nginx-health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
