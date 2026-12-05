@@ -2,6 +2,7 @@
 // If frontend/dist exists it is served too, so `npm run build && npm start` gives a
 // single-port app (handy for the single-EC2 baseline in the load-test comparison).
 
+import './lib/env.js'; // must stay first: loads .env before config is read
 import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';

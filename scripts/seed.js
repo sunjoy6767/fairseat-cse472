@@ -5,6 +5,7 @@
 // enrollments exist). Set SEED_FORCE=1 to overwrite sections/students AND clear
 // Enrollments + Requests.
 
+import '../backend/src/lib/env.js';
 import { ListTablesCommand } from '@aws-sdk/client-dynamodb';
 import { BatchWriteCommand, ScanCommand } from '@aws-sdk/lib-dynamodb';
 import { loadConfig } from '../backend/src/config.js';

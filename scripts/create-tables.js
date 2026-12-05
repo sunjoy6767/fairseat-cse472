@@ -5,6 +5,7 @@
 //   Manually: DATA_DRIVER=dynamodb DYNAMODB_ENDPOINT=http://localhost:8000 npm run db:tables
 //   AWS:      unset DYNAMODB_ENDPOINT; credentials come from the instance profile
 
+import '../backend/src/lib/env.js';
 import { CreateTableCommand, ListTablesCommand, waitUntilTableExists } from '@aws-sdk/client-dynamodb';
 import { loadConfig } from '../backend/src/config.js';
 import { createDynamoClients } from '../backend/src/drivers/aws.js';

@@ -8,6 +8,7 @@
 //
 // Scale out locally with: docker compose up --scale worker=3
 
+import './lib/env.js'; // must stay first: loads .env before config is read
 import os from 'node:os';
 import { getConfig } from './config.js';
 import { createContainer } from './container.js';
