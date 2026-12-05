@@ -5,8 +5,7 @@
 > **Live demo:** `<VERCEL_URL>` &nbsp;← **TODO:** replace after the first Vercel deployment
 > (Demo login: `2390001` / `fairseat123`)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2F%3CGITHUB_USER%3E%2Ffairseat-cse472&project-name=fairseat-cse472&repository-name=fairseat-cse472)
-<sub>TODO: replace `<GITHUB_USER>` in the button link with the GitHub account that hosts this repo.</sub>
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsunjoy6767%2Ffairseat-cse472&project-name=fairseat-cse472&repository-name=fairseat-cse472)
 
 CSE472 Group Project · Independent University, Bangladesh (IUB) · **All data in this project is mock data.**
 
@@ -242,7 +241,7 @@ fairseat-cse472/
 Everything runs in memory: no database, no queue, no AWS, no Docker.
 
 ```bash
-git clone https://github.com/<GITHUB_USER>/fairseat-cse472.git
+git clone https://github.com/sunjoy6767/fairseat-cse472.git
 cd fairseat-cse472
 npm install
 npm run dev
@@ -473,7 +472,7 @@ Steps:
 3. **Framework Preset:** *Other*. Leave **Root Directory** as `./`. Build and output settings come from `vercel.json` — no overrides needed.
 4. **Environment Variables** (recommended): add `JWT_SECRET` = a long random string. Nothing else is needed. (Without it the app still works but logs a warning and uses an insecure default.)
 5. Click **Deploy**. When it finishes, open the URL, check `https://<your-app>.vercel.app/api/health` (`"platform": "vercel"`), and log in with `2390001` / `fairseat123`.
-6. Put the URL in the **Live demo** line at the top of this README (replace `<VERCEL_URL>`), and replace `<GITHUB_USER>` in the Deploy button link.
+6. Put the URL in the **Live demo** line at the top of this README (replace `<VERCEL_URL>`).
 
 Every push to `main` redeploys automatically. Alternatively, use the **Deploy with Vercel** button at the top.
 
