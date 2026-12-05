@@ -2,7 +2,7 @@
 
 **A cloud-native course registration system that gives every student a fair place in line, a confirmed seat or a clear answer, instead of a 502 error, and never overbooks a section.**
 
-> **Live demo:** `<VERCEL_URL>` &nbsp;← **TODO:** replace after the first Vercel deployment
+> **Live demo:** https://fairseat-cse472.vercel.app
 > (Demo login: `2390001` / `fairseat123`)
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fsunjoy6767%2Ffairseat-cse472&project-name=fairseat-cse472&repository-name=fairseat-cse472)
@@ -426,7 +426,7 @@ Uses the built-in `node:test` runner (no extra dependencies). Highlights:
 npm run dev                 # terminal 1 (or use Docker / a deployed URL)
 npm run loadtest            # terminal 2 — 200 students vs CSE101-1 (40 seats)
 npm run loadtest:docker     # same, against the Docker stack on :8080
-node scripts/loadtest-quick.js --base https://<VERCEL_URL> --students 300 --section CSE101-1 --start 2390501
+node scripts/loadtest-quick.js --base https://fairseat-cse472.vercel.app --students 300 --section CSE101-1 --start 2390501
 ```
 
 Options: `--base`, `--students` (200), `--section` (CSE101-1), `--concurrency` (100), `--start` (2390101), `--timeout` seconds (120). Use a fresh `--start` range for each run against the same data, otherwise the same students get `duplicate`.
@@ -472,7 +472,7 @@ Steps:
 3. **Framework Preset:** *Other*. Leave **Root Directory** as `./`. Build and output settings come from `vercel.json` — no overrides needed.
 4. **Environment Variables** (recommended): add `JWT_SECRET` = a long random string. Nothing else is needed. (Without it the app still works but logs a warning and uses an insecure default.)
 5. Click **Deploy**. When it finishes, open the URL, check `https://<your-app>.vercel.app/api/health` (`"platform": "vercel"`), and log in with `2390001` / `fairseat123`.
-6. Put the URL in the **Live demo** line at the top of this README (replace `<VERCEL_URL>`).
+6. Put the URL in the **Live demo** line at the top of this README (replace `fairseat-cse472.vercel.app`).
 
 Every push to `main` redeploys automatically. Alternatively, use the **Deploy with Vercel** button at the top.
 
