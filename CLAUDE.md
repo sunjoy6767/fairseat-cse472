@@ -10,3 +10,7 @@ CSE472 (IUB) course-registration demo. Node 20+ ESM, npm workspaces (`backend/`,
 - Scripts must work in PowerShell, macOS and Linux: use Node scripts, `cross-env`, `concurrently`, never bash-only syntax.
 - Checks: `npm test` (node:test, includes the 500-vs-10-seats race), `npm run build`, `docker compose up --build` then `npm run loadtest:docker`.
 - Mock data only (seeded RNG, `backend/src/data/mockData.js`); password `fairseat123`.
+
+## Git
+
+- Never add Co-Authored-By trailers or 'Generated with Claude Code' lines to commit messages or PR descriptions.
